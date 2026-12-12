@@ -359,7 +359,7 @@ footer a { text-underline-offset: 3px; }
       <div class="about">
         <h2>Dónde encontrarme</h2>
         <div class="body">
-          <p>Mi código está en <a href="https://github.com/JuanDEVYT" target="_blank" rel="noopener">github.com/JuanDEVYT</a>, con 36 repositorios públicos.</p>
+          <p>Mi código está en <a href="https://github.com/JuandreXter" target="_blank" rel="noopener">github.com/JuandreXter</a>. Kinora vive en <a href="https://github.com/JuanResolve" target="_blank" rel="noopener">github.com/JuanResolve</a>.</p>
         </div>
       </div>
     </section>
@@ -376,7 +376,7 @@ footer a { text-underline-offset: 3px; }
 
   <footer>
     <span>Creado por JuandreXter</span>
-    <a href="https://github.com/JuanDEVYT" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/JuandreXter" target="_blank" rel="noopener">GitHub</a>
   </footer>
 </div>
 
@@ -384,29 +384,20 @@ footer a { text-underline-offset: 3px; }
 (function () {
   // Orden y contenido elegidos por el autor. plugin: true muestra la ruta de instalación.
   var projects = [
-    { repo: "YTMusic_plugin", kind: "Plugin de Kino", lang: "JavaScript", stars: 2, plugin: true,
+    { owner: "JuandreXter", repo: "kino-plugin-ytmusic", kind: "Plugin de Kino", lang: "JavaScript", stars: 2, plugin: true,
       text: "Busca y reproduce YouTube Music dentro de Kino. Tiene Inicio, Explorar, Tendencias y Biblioteca, letras y filtro de contenido explícito." },
-    { repo: "plugin-development-ia", kind: "Recursos", lang: "HTML", stars: 2, demo: "https://juandevyt.github.io/plugin-development-ia/",
-      text: "Prompts listos para que cualquier persona construya plugins de Kino con IA, sin necesidad de saber programar." },
-    { repo: "JuanSync", kind: "Plugin de Kino", lang: "JavaScript", stars: 11, plugin: true,
+    { owner: "JuandreXter", repo: "kino-plugin-juansync", kind: "Plugin de Kino", lang: "JavaScript", stars: 11, plugin: true,
       text: "Sincroniza tus datos de Kino entre todos tus dispositivos. Te registras desde los ajustes del plugin, los datos se cifran antes de enviarse y puedes recuperar la sincronización si pierdes un equipo." },
-    { repo: "kino-plugin-tvlatam", kind: "Plugin de Kino", lang: "JavaScript", stars: 2, plugin: true,
+    { owner: "JuandreXter", repo: "kino-plugin-tvlatam", kind: "Plugin de Kino", lang: "JavaScript", stars: 2, plugin: true,
       text: "Unos 144 canales en vivo de Latinoamérica, España y otros países, agrupados por género. La lista se puede actualizar con una URL M3U." },
-    { repo: "GnulaHD_plugin", kind: "Plugin de Kino", lang: "JavaScript", stars: 12, plugin: true,
-      text: "Catálogo de películas, series y anime en HD con audio latino, castellano y subtitulado. Interfaz nativa para móvil y Android TV, con control remoto." },
-    { repo: "cinehax-plus", kind: "Plugin de Kino", lang: "JavaScript", stars: 15, plugin: true,
-      text: "Películas y series en español latino dentro de Kino." },
-    { repo: "kino-plugin-juanskip", kind: "Plugin de Kino", lang: "JavaScript", stars: 0, plugin: true,
-      text: "Salta intros, créditos y resúmenes usando AniSkip y TheIntroDB." },
-    { repo: "kino-discord-rpc", kind: "Plugin de Kino", lang: "JavaScript", stars: 0, plugin: true,
-      text: "Presencia de Discord para Kino." },
-    { repo: "JuanBibleAPI", kind: "API", lang: "Python", stars: 0,
-      text: "API en Python para consultar la Biblia." },
-    { repo: "JuanModernUI", kind: "Web", lang: "HTML", stars: 0, demo: "https://juandevyt.github.io/JuanModernUI/",
-      text: "Interfaz web moderna en HTML, con demo en línea." }
+    { owner: "JuanResolve", repo: "kino-plugin-kinora", kind: "Plugin de Kino", lang: "JavaScript", stars: 0, plugin: true,
+      text: "Kinora: catálogo de JuanResolve con reproducción a través de Kino Resolver." },
+    { owner: "JuandreXter", repo: "kino-plugin-betterlyrics", kind: "Plugin de Kino", lang: "JavaScript", stars: 0, plugin: true,
+      text: "Letras mejoradas para Kino con Better Lyrics." },
+    { owner: "JuandreXter", repo: "kino-discord-rpc", kind: "Plugin de Kino", lang: "JavaScript", stars: 0, plugin: true,
+      text: "Presencia de Discord para Kino." }
   ];
 
-  var USER = "JuanDEVYT";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var list = document.getElementById("list");
 
@@ -474,11 +465,11 @@ footer a { text-underline-offset: 3px; }
     var side = el("div", "side");
     var links = el("div", "links");
     if (p.demo) links.appendChild(link(p.demo, "Ver demo", "primary"));
-    links.appendChild(link("https://github.com/" + USER + "/" + p.repo, "Ver código", p.demo ? "" : "primary"));
+    links.appendChild(link("https://github.com/" + p.owner + "/" + p.repo, "Ver código", p.demo ? "" : "primary"));
     side.appendChild(links);
 
     if (p.plugin) {
-      var path = USER + "/" + p.repo;
+      var path = p.owner + "/" + p.repo;
       var box = el("div", "install");
       var code = el("code", null, path);
       var btn = el("button", null, "Copiar");
